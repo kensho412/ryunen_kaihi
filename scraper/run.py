@@ -161,7 +161,8 @@ def main():
     }
 
     # メール認証(2FA)を一度検出したら以後ログインしない（毎回認証コードのメールが飛ぶのを防ぐ）
-    blocked = bool(prev and prev.get("login_blocked"))
+    # 手動実行で retry_login にチェックした時だけ、停止を解除して1回試す
+    blocked = bool(prev and prev.get("login_blocked")) and os.environ.get("RETRY_LOGIN") != "true"
     cur["login_blocked"] = blocked
     user, pw = os.environ.get("WELLNESS_USER"), os.environ.get("WELLNESS_PASS")
     if blocked:

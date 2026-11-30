@@ -7,6 +7,11 @@ on:
     - cron: "7 3 * * *"
     - cron: "7 12 * * *"
   workflow_dispatch:
+    inputs:
+      retry_login:
+        description: "停止中の自動ログインをこの1回だけ試す（認証コードのメールが1通届く可能性あり）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,6 +37,7 @@ jobs:
           WELLNESS_USER: ${{ secrets.WELLNESS_USER }}
           WELLNESS_PASS: ${{ secrets.WELLNESS_PASS }}
           FAVORITES: ${{ vars.FAVORITES }}
+          RETRY_LOGIN: ${{ inputs.retry_login }}
           APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python scraper/run.py
       - name: commit data
